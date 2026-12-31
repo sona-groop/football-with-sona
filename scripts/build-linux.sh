@@ -73,6 +73,7 @@ mkdir -p "$D.new/www" "$D.new/linux" "$BIN" "$DATA/applications" "$DATA/icons/hi
 cp -r "$SRC"/www/lines.js "$SRC"/www/world.js "$SRC"/www/football.js "$SRC"/www/saves.js "$SRC"/www/voices "$SRC"/www/sfx "$D.new/www/"
 cp "$SRC"/linux/main.js "$SRC"/linux/speak_helper.py "$SRC"/linux/app_voices.py "$D.new/linux/"
 cp "$SRC/LICENSE" "$D.new/"
+bash "$SRC/scripts/unpack-voices.sh" "$D.new/www/voices"
 rm -rf "$D"; mv "$D.new" "$D"
 cat > "$BIN/$APP" <<SH
 #!/bin/sh

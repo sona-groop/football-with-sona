@@ -55,7 +55,8 @@ class Audio {
     this.settings = settings; this.playing = new Set(); this.talk = null; this.loop = null; this.busy = false;
     this.ok = Gst !== null && Gst.ElementFactory.find("playbin") !== null && !SILENT;
   }
-  file(id, folder) { return GLib.build_filenamev([WWW, folder || "sfx", id + ".flac"]); }
+  // The voices are uncompressed (.wav) when the app was installed on Linux; the packed .flac is the spare.
+  file(id, folder) { const f = GLib.build_filenamev([WWW, folder || "sfx", id]); return folder === "voices" && GLib.file_test(f + ".wav", GLib.FileTest.EXISTS) ? f + ".wav" : f + ".flac"; }
   // Plays one file. done() runs when it is over. Returns a player, or null.
   start(file, volume, done) {
     if (!this.ok || !GLib.file_test(file, GLib.FileTest.EXISTS)) return null;
